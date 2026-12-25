@@ -1,5 +1,14 @@
 # 分发渠道与实际状态
 
+## 2026-12-26 发布：v1.6.1 修复版
+
+- [GitHub v1.6.1](https://github.com/JasonHMY/personal-finance-visualizer/releases/tag/v1.6.1) 已公开，源码提交 `de71f5b`。重新下载的线上 ZIP 与已审本地包逐字节一致，解包后 12 个文件与已审暂存目录逐个一致。
+- 修复两处会悄悄算错的问题：分摊比例只含空白字符时按全额计入个人支出与适用预算（明确填 `0`/`"0"` 仍为零，无效类型停止生成）；CSV 表头重名时在读取数据行前停止并提示重复列名。57 项测试（22 预算、18 核算、8 预算接口、9 Python）、JavaScript 语法及通用服务核算副本一致性校验全部通过，仅使用虚构记录。
+- 养虾池条目（`skills/432`）已更新并回读确认：简介已标注 v1.6.1，下载链接指向已核验的 v1.6.1 GitHub Release ZIP（平台独立 `version` 字段仍停在旧值 `1.0.0`）。
+- ClawHub 已受理干净的 12 文件 v1.6.1 暂存包，状态为 `pending-publication`（等待审核）；公开 `latest` 仍为 `1.6.0`（2026-11-18 已通过审核上线）。
+- Skillstore 核对无本项目待审 PR（v1.6.0 的 PR #3956 已于 2026-10-27 合并，公开页为 `1.6.0` / `r8`），已匿名提交固定 `v1.6.1` 标签目录，[新回执](https://skillstore.io/submissions/b4cf1f88-e8cd-4740-a209-c7d5664ec9f6)为 `pending`（等待审核）。
+- 其余既有渠道未更新：myagents 返回 HTTP 402（`DEPLOYMENT_DISABLED`，站点停服）；Skillz.directory 条目页返回 HTTP 404，[PR #4](https://github.com/keyman500/skills/pull/4) 仍 OPEN；OpenAgentSkill 旧回执仍返回 HTTP 503（只读不可用）；skills.sh 仍为软 404。未重复提交旧申请、未新上其他平台、未发帖或对外发消息。
+
 ## 2026-10-27 晚间核验（v1.6.0）
 
 - GitHub最新稳定版为v1.6.0。ClawHub公开latest仍为v1.4.1，发布者版本列表可见v1.6.0，匿名版本查询仍404，继续原申请。Skillstore v1.6.0回执已转为In Review，[审核PR #3956](https://github.com/aiskillstore/marketplace/pull/3956)三项检查通过、等待合并，公开页仍为v1.5.0/r7。养虾池下载链接指向v1.6.0。

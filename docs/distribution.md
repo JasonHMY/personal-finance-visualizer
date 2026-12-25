@@ -1,5 +1,14 @@
 # Distribution channels and actual status
 
+## 26 December 2026: v1.6.1 bug-fix release
+
+- [GitHub v1.6.1](https://github.com/JasonHMY/personal-finance-visualizer/releases/tag/v1.6.1) is public at source commit `de71f5b`. The downloaded release ZIP matches the reviewed local package byte for byte, and all 12 unpacked files match the reviewed staging directory.
+- Fixes two edge cases: whitespace-only `share` now counts the full expense in personal spending and applicable budgets (explicit `0`/`"0"` remains zero; invalid share types fail closed), and CSV import rejects duplicate headers by naming the duplicate column before reading any rows. All 57 tests (22 budget, 18 engine, 8 budget API, 9 Python), JavaScript syntax checks and engine copy parity passed using only invented records.
+- Yangxiachi's listing (`skills/432`) was updated and read back with the v1.6.1 description and verified v1.6.1 GitHub Release ZIP download URL (its separate platform `version` field remains stale `1.0.0`).
+- ClawHub accepted the clean 12-file v1.6.1 staging directory as `pending-publication` (`publicationStatus: pending`); public `latest` remains `1.6.0` (which passed moderation on 18 November 2026).
+- Skillstore had no open review PR for this project (v1.6.0 PR #3956 merged on 27 October 2026; public listing serves `1.6.0` / `r8`). The fixed `v1.6.1` tag URL was submitted anonymously; its [new receipt](https://skillstore.io/submissions/b4cf1f88-e8cd-4740-a209-c7d5664ec9f6) is `pending`.
+- Other previously listed/submitted directories were not updated: myagents returns HTTP 402 (`DEPLOYMENT_DISABLED`), Skillz.directory returns HTTP 404 for the listing URL while [PR #4](https://github.com/keyman500/skills/pull/4) remains OPEN, OpenAgentSkill's existing receipt still returns HTTP 503 (`readonly`), and skills.sh still returns a soft-404. No duplicate submissions, new directories, promotional posts or external messages were created.
+
 ## 27 October 2026: v1.6.0 allowance update
 
 - [GitHub v1.6.0](https://github.com/JasonHMY/personal-finance-visualizer/releases/tag/v1.6.0) is public at source commit `1417365`. The remote ZIP matches the reviewed local package byte for byte. All 12 user-level installed files match; Yangxiachi's description and download link were read back as v1.6.0.
