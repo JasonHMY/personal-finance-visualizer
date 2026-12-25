@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.1 — 2026-12-26
+
+- Count the full expense in personal spending and applicable budgets when the share contains only whitespace. Explicit zero still counts as zero. Invalid share types such as booleans and arrays now stop the report.
+- Stop CSV import and name the duplicate header before reading any rows. Previously the last column with that name could silently replace an earlier amount or other value.
+- 分摊比例只含空白字符时，个人支出和适用的预算按全额计算。明确填 0 仍按零计算。填写布尔值、数组等无效类型时会停止生成报表。
+- CSV 表头重名时，导入会在读取数据行前停止并提示重复的列名。此前同名的最后一列可能覆盖前面的金额或其他值。
+
 ## 1.6.0 — 2026-10-27
 
 - Show today’s allowance change from yesterday’s opening allowance under the current settings, as an amount and percentage.

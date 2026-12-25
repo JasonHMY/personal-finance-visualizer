@@ -11,6 +11,27 @@ test('shared spending preserves fractional cents and bank cash',()=>{
  assert.equal(s.spending,665.5);assert.equal(s.outflow,1331);assert.equal(s.net,8669);assert.equal(s.income,10000);
  assert.equal(d.transactions[0].amount,'-13.31');
 });
+for(const [name,engine] of [['report',F],['service',require('../examples/private-budget-service/lib/finance-engine.cjs')]]){
+ const validate=row=>engine.validate({schemaVersion:1,currency:'USD',coverage:period,transactions:[row]});
+ const expense=share=>tx('split','2024-01-02','-20.00','expense',{share});
+ test(name+': blank shares count in spending and budget, explicit zero stays zero',()=>{
+  const settings={schemaVersion:1,dailyLimit:'25.00',currency:'USD',timezone:'UTC',groups:['daily'],allocationMode:'history',shares:[]};
+  for(const [share,expected,spent] of [
+   [undefined,1,2000],[null,1,2000],['',1,2000],[' ',1,2000],['\t',1,2000],['\u00a0',1,2000],
+   [0,0,0],['0',0,0],[' 0.375 ',.375,750],[.1234,.1234,246.8]
+  ]){
+   const d=validate(expense(share)),s=engine.summarize(d,period);
+   assert.equal(d.transactions[0].share,expected);
+   assert.equal(s.spending,spent);
+   assert.equal(s.outflow,2000);
+   assert.equal(engine.dailyBudget(d,settings,'2024-01-02').spentMonthCents,s.spending);
+  }
+ });
+ test(name+': reject nonnumeric, overprecise and non-expense shares',()=>{
+  for(const share of [false,true,[],[0],[.5],{},'invalid','0.12345'])assert.throws(()=>validate(expense(share)),/share/i);
+  assert.throws(()=>validate(tx('credit','2024-01-02','20.00','income',{share:.5})),/share/i);
+ });
+}
 test('full return across months cancels personal purchase but preserves bank-date cash',()=>{
  const d=data([tx('p','2024-01-21','-37.10','expense'),tx('r','2024-03-03','37.10','refund')],{refunds:[{purchaseId:'p',refundIds:['r']}]});
  assert.equal(F.summarize(d,period).spending,0);

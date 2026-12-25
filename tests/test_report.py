@@ -1,7 +1,10 @@
+import csv
 import importlib.util
 import json
 from pathlib import Path
 import socket
+import subprocess
+import sys
 import time
 import tempfile
 import threading
@@ -21,6 +24,37 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError): report.load_input(raw)
         d=report.load_input(raw,currency="USD",start="2024-01-01",end="2024-01-31")
         self.assertEqual(d["transactions"][0]["amount"],"-1.00")
+
+    def test_csv_rejects_duplicate_headers_without_row_values(self):
+        for field, first, last in [
+            ("amount", "-8.40", "-3.20"), ("amount", "-3.20", "-8.40"),
+            ("amount", "-8.40", "-8.40"), ("share", "0", "1"),
+            ("id", "sample-a", "sample-b"), ("extra", "left", "right"),
+        ]:
+            with self.subTest(field=field, first=first, last=last):
+                row = {"id": "sample", "date": "2024-01-02", "kind": "expense", "amount": "-6.00"}
+                row[field] = first
+                raw = f"{','.join(row)},{field}\n{','.join(row.values())},{last}\n".encode()
+                with self.assertRaises(ValueError) as error:
+                    report.load_input(raw, currency="USD", start="2024-01-01", end="2024-01-31")
+                self.assertEqual(str(error.exception), f"Duplicate CSV header: {field!r}")
+
+    def test_cli_reports_duplicate_header_before_reading_oversized_field(self):
+        raw = b"id,date,kind,amount,amount\n" + b"x" * (csv.field_size_limit() + 1)
+        result = subprocess.run(
+            [sys.executable, report.__file__, "--input", "-", "--currency", "USD",
+             "--start", "2024-01-01", "--end", "2024-01-31"],
+            input=raw, capture_output=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(result.stdout, b"")
+        self.assertEqual(result.stderr, b"Duplicate CSV header: 'amount'\n")
+
+    def test_csv_allows_bom_quoted_commas_and_extra_column(self):
+        raw = 'id,date,amount,kind,extra\nsample,2024-01-02,-6.00,expense,"one,two"\n'.encode("utf-8-sig")
+        data = report.load_input(raw, currency="USD", start="2024-01-01", end="2024-01-31")
+        self.assertEqual(data["transactions"][0]["extra"], "one,two")
+        self.assertEqual(report.load_input(json.dumps(data).encode()), data)
 
     def test_html_is_safe_at_script_boundary(self):
         d=json.loads((ROOT / "demo/sample.json").read_text())
